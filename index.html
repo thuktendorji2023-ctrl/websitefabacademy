@@ -140,6 +140,15 @@ footer{max-width:900px;margin:0 auto;padding:26px 20px 40px;color:var(--muted);f
 .tests figcaption{font:14px/1.5 'IBM Plex Sans',sans-serif;color:var(--ink);padding-top:8px}
 .tests figcaption b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 11px 'IBM Plex Mono',monospace;margin-right:6px}
 @media(max-width:600px){.tests{grid-template-columns:1fr}}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.idea figure img{border:0;border-radius:0;border-bottom:1px solid var(--line);aspect-ratio:4/3;object-fit:contain;background:#fff}
+.idea-body{padding:16px 18px 18px}
+.idea-body h3{margin:4px 0 8px;font-size:20px}
+.idea-body p{font-size:15.5px;margin:0}
+.tags{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{font:12.5px 'IBM Plex Mono',monospace;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 10px;max-width:none}
+@media(max-width:700px){.ideas{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -283,8 +292,34 @@ footer{max-width:900px;margin:0 auto;padding:26px 20px 40px;color:var(--muted);f
   </div>
 </section>
 
-<section id="downloads" data-t="Downloads">
+<section id="ideas" data-t="Other ideas">
   <span class="num">05</span>
+  <h2>My other two ideas</h2>
+  <p>We had to come up with three ideas. DeskCharo is the one I designed and simulated. These are my other two ideas.</p>
+  <div class="ideas">
+    <article class="idea">
+      <figure><img src="images/ideas/desk-organizer.png" alt="Smart Desk Organizer sketch"></figure>
+      <div class="idea-body">
+        <span class="lbl">Idea 2</span>
+        <h3>Smart Desk Organizer</h3>
+        <p>The Smart Desk Organizer is a multifunctional device designed to keep a study table clean, organized and convenient. It combines different features, including a pen and pencil holder, a mobile phone stand, a digital clock and USB charging ports. The design helps students organize their stationery while providing extra functions in one compact device. It can be made using 3D printing, laser cutting and basic electronic components.</p>
+        <ul class="tags"><li>Pencil holder</li><li>Phone stand</li><li>Digital clock</li><li>USB ports</li><li>Power button</li></ul>
+      </div>
+    </article>
+    <article class="idea">
+      <figure><img src="images/ideas/plant-waterer.png" alt="Automatic Plant Watering System sketch"></figure>
+      <div class="idea-body">
+        <span class="lbl">Idea 3</span>
+        <h3>Automatic Plant Watering System</h3>
+        <p>The Automatic Plant Watering System is a smart device designed to water plants automatically without requiring constant human attention. It uses a soil moisture sensor to detect whether the soil is dry or wet. When the soil becomes dry, the system activates a small water pump to supply water to the plant. This project helps save water, reduces manual work and makes plant care easier. It can be developed using Arduino, a moisture sensor, a water pump and 3D-printed parts.</p>
+        <ul class="tags"><li>Water tank</li><li>Water nozzle</li><li>Soil sensor</li><li>Water pump</li><li>Base</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="downloads" data-t="Downloads">
+  <span class="num">06</span>
   <h2>Downloads</h2>
   <div class="dl">
     <a href="files/deskcharo-case.stl"><b>STL</b><span>Case 3D model</span><small>48 KB</small></a>
@@ -297,7 +332,7 @@ footer{max-width:900px;margin:0 auto;padding:26px 20px 40px;color:var(--muted);f
 </section>
 
 <section id="sources" data-t="Sources">
-  <span class="num">06</span>
+  <span class="num">07</span>
   <h2>Sources I used</h2>
   <h3>3D model (Fusion)</h3>
   <ul class="refs">
@@ -321,7 +356,7 @@ footer{max-width:900px;margin:0 auto;padding:26px 20px 40px;color:var(--muted);f
 </section>
 
 <section id="fablab" data-t="Fab Lab">
-  <span class="num">07</span>
+  <span class="num">08</span>
   <h2>What I've done at the Fab Lab</h2>
   <p>At the Fab Lab, I did 3D printing, laser cutting, and circuit simulations in Fusion 360.</p>
   <div class="skills">
