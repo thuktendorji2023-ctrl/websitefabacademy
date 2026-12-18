@@ -136,6 +136,10 @@ footer{max-width:900px;margin:0 auto;padding:26px 20px 40px;color:var(--muted);f
 .skills .ico{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--wood);color:#fff;font:600 12px 'IBM Plex Mono',monospace;margin-bottom:10px}
 .skills b{display:block;font-size:17px}.skills p{margin:4px 0 0;font-size:15px}
 @media(max-width:640px){.skills{grid-template-columns:1fr}}
+.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:10px}
+.tests figcaption{font:14px/1.5 'IBM Plex Sans',sans-serif;color:var(--ink);padding-top:8px}
+.tests figcaption b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 11px 'IBM Plex Mono',monospace;margin-right:6px}
+@media(max-width:600px){.tests{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -263,9 +267,19 @@ footer{max-width:900px;margin:0 auto;padding:26px 20px 40px;color:var(--muted);f
     <p>Press play, then:</p>
     <p class="tryline"><span>Load cell to 0.3 kg</span><span>Hold yellow button 1 s</span><span>Load cell to 0.8 kg (500 mL)</span><span>Down to 0.65 kg = sip of 150 mL</span><span>Distance under 35 cm = SIT UP!</span><span>Wait 45 s = drink reminder, tap to snooze</span></p>
   </div>
-  <div class="two" id="sim-shots" style="margin-top:22px">
-    <div class="ph">Circuit screenshot</div>
-    <div class="ph">Demo video</div>
+  <h3>Circuit</h3>
+  <figure style="margin:12px 0 4px"><img src="images/sim/01-circuit.jpg" alt="DeskCharo circuit in Wokwi"><figcaption>The whole circuit in Wokwi. Ring top left, buzzer, vibration LED and touch pad on the left, OLED, distance sensor and load cell on the right.</figcaption></figure>
+  <h3>Testing it, step by step</h3>
+  <div class="tests">
+    <figure><img src="images/sim/02-running.jpg" alt="Started"><figcaption><b>1</b> Started. The ring is blue and the screen asks me to tare.</figcaption></figure>
+    <figure><img src="images/sim/03-tared.jpg" alt="Tared"><figcaption><b>2</b> Load cell at 0.3 kg (empty bottle), held the pad. "Bottle saved = 0 mL".</figcaption></figure>
+    <figure><img src="images/sim/04-filled.jpg" alt="Filled"><figcaption><b>3</b> Load cell to 0.8 kg. It shows 500 mL in the bottle and says "Refilled", so it doesn't count as drinking.</figcaption></figure>
+    <figure><img src="images/sim/05-sip.jpg" alt="Sip"><figcaption><b>4</b> Down to 0.45 kg. It logged a sip of 350 mL and 2 LEDs on the ring turned green.</figcaption></figure>
+    <figure><img src="images/sim/06-slouch.jpg" alt="Slouching"><figcaption><b>5</b> Distance sensor set to 25 cm. After 3 s it says SIT UP!, the ring goes red-orange and the vibration LED blinks.</figcaption></figure>
+    <figure><img src="images/sim/07-reminder.jpg" alt="Drink reminder"><figcaption><b>6</b> Sat back and waited. No sip for 45 s, so the ring blinks amber, the buzzer beeps and it says "Drink water".</figcaption></figure>
+    <figure><img src="images/sim/08-snoozed.jpg" alt="Snoozed"><figcaption><b>7</b> A quick tap on the pad snoozes the reminder and the ring goes back to normal.</figcaption></figure>
+    <figure><img src="images/sim/09-serial.jpg" alt="Serial monitor"><figcaption><b>8</b> The serial monitor shows everything that happened, in order.</figcaption></figure>
+  </div>
   </div>
 </section>
 

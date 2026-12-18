@@ -189,7 +189,7 @@ void updateRing(unsigned long now) {
     // calm: progress towards the daily goal, green for done, blue for left
     int done = constrain((int)(drankToday * RING_LEDS / DAILY_GOAL_ML), 0, RING_LEDS);
     for (int i = 0; i < RING_LEDS; i++)
-      ring.setPixelColor(i, i < done ? ring.Color(0, 160, 60) : ring.Color(0, 30, 90));
+      ring.setPixelColor(i, i < done ? ring.Color(0, 200, 70) : ring.Color(0, 70, 200));
   }
   ring.show();
   digitalWrite(VIBE_PIN, slouching && (now / 250) % 2 == 0 ? HIGH : LOW);
@@ -234,7 +234,7 @@ void setup() {
   pinMode(PAD_PIN, INPUT_PULLUP);
 
   if (!oled.begin(SSD1306_SWITCHCAPVCC, 0x3C)) Serial.println("OLED not found");
-  ring.begin(); ring.setBrightness(60); ring.show();
+  ring.begin(); ring.setBrightness(150); ring.show();
   scale.begin(HX_DT, HX_SCK);
   scale.set_scale(SCALE_PER_GRAM);
   scale.set_offset(0);
