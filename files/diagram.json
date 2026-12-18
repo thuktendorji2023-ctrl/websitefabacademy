@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "Thukten Dorji",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled", "top": -110, "left": 180, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-hc-sr04", "id": "sonar", "top": -140, "left": -230, "attrs": { "distance": "60" } },
+    { "type": "wokwi-hx711", "id": "cell", "top": 250, "left": -260, "attrs": { "type": "5kg" } },
+    { "type": "wokwi-led-ring", "id": "ring", "top": 40, "left": 330, "attrs": { "pixels": "12" } },
+    { "type": "wokwi-buzzer", "id": "bz", "top": 200, "left": 250, "attrs": { "volume": "0.2" } },
+    { "type": "wokwi-led", "id": "vibe", "top": 120, "left": 200, "attrs": { "color": "red", "label": "vibration" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 175, "left": 150, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-pushbutton", "id": "pad", "top": 280, "left": 60, "attrs": { "color": "yellow", "label": "Touch pad", "key": "t" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "oled:SDA", "esp:21", "blue", [] ],
+    [ "oled:SCL", "esp:22", "green", [] ],
+    [ "oled:VCC", "esp:3V3", "red", [] ],
+    [ "oled:GND", "esp:GND.2", "black", [] ],
+    [ "sonar:VCC", "esp:5V", "red", [] ],
+    [ "sonar:TRIG", "esp:5", "orange", [] ],
+    [ "sonar:ECHO", "esp:18", "purple", [] ],
+    [ "sonar:GND", "esp:GND.1", "black", [] ],
+    [ "cell:VCC", "esp:3V3", "red", [] ],
+    [ "cell:DT", "esp:16", "cyan", [] ],
+    [ "cell:SCK", "esp:4", "magenta", [] ],
+    [ "cell:GND", "esp:GND.1", "black", [] ],
+    [ "ring:VCC", "esp:5V", "red", [] ],
+    [ "ring:GND", "esp:GND.2", "black", [] ],
+    [ "ring:DIN", "esp:15", "green", [] ],
+    [ "bz:1", "esp:GND.2", "black", [] ],
+    [ "bz:2", "esp:25", "gold", [] ],
+    [ "esp:26", "r1:1", "red", [] ],
+    [ "r1:2", "vibe:A", "red", [] ],
+    [ "vibe:C", "esp:GND.2", "black", [] ],
+    [ "pad:1.l", "esp:27", "yellow", [] ],
+    [ "pad:2.l", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

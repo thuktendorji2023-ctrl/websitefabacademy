@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeskCharo - Thukten Dorji</title>
+<meta name="claude:search" content="FabAcademy registration documentation by Thukten Dorji for DeskCharo, a desk device that checks posture with a distance sensor and tracks water drunk with a load cell under a bottle coaster. Idea, six hand sketch views, Fusion case model renders and recordings, a Wokwi ESP32 simulation with wiring and code, design files and references. Warm plywood-paper colours, dark top bar, big title, numbered sections, IBM Plex fonts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --paper:light-dark(#f5efe3,#17140f); --card:light-dark(#fffaf1,#201c15); --ink:light-dark(#2b2118,#ece4d6);
+  --muted:light-dark(#7a6a58,#ab9c88); --line:light-dark(#dccfb9,#3a3226); --wood:#c8955a; --accent:light-dark(#2f7d6d,#6cc3ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.7 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:13.5px 'IBM Plex Mono',monospace;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper)}
+.bar .in{max-width:900px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:22px;height:52px;overflow-x:auto;scrollbar-width:none}
+.bar .in::-webkit-scrollbar{display:none}
+.bar a,.bar b{flex:none}
+.bar b{font:600 15px 'IBM Plex Mono',monospace;white-space:nowrap;margin-right:6px}
+.bar a{color:inherit;opacity:.7;text-decoration:none;font-size:14px;white-space:nowrap;padding:14px 0;border-bottom:2px solid transparent}
+.bar a:hover{opacity:1}.bar a.on{opacity:1;border-bottom-color:var(--wood)}
+
+/* intro */
+.intro{max-width:900px;margin:0 auto;padding:56px 20px 10px}
+.intro .tag{font:13px 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.04em}
+.intro h1{font-size:clamp(46px,9vw,92px);line-height:.95;margin:14px 0 18px;letter-spacing:-.03em;font-weight:700}
+.intro p{font-size:20px;max-width:30em;margin:0}
+.hero{max-width:900px;margin:34px auto 0;padding:0 20px}
+.hero .frame{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 30px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:20px}
+.parts{list-style:none;margin:0;padding:0;font:14px 'IBM Plex Mono',monospace;color:#2b2118}
+.parts li{padding:9px 0;border-bottom:1px dashed #dccfb9;display:flex;justify-content:space-between;gap:10px}
+.parts li:last-child{border:0}.parts span{color:#7a6a58}
+@media(max-width:700px){.hero .frame{grid-template-columns:1fr;padding:10px 16px}}
+
+/* sections */
+main{max-width:900px;margin:0 auto;padding:30px 20px 40px}
+main>section{padding:46px 0 10px}
+.num{display:block;font:600 13px 'IBM Plex Mono',monospace;color:var(--wood);letter-spacing:.08em;margin-bottom:6px}
+main h2{font-size:clamp(30px,4.6vw,42px);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em}
+main h3{font-size:18px;margin:34px 0 10px}
+main p,main li{max-width:44em}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:22px 0;border-top:1px solid var(--line)}
+.card{padding:16px 20px 16px 0;border-bottom:1px solid var(--line)}
+.card:nth-child(odd){border-right:1px solid var(--line)}.card:nth-child(even){padding-left:20px}
+.card h3{margin:0 0 4px;font-size:17px}.card h3::before{content:"→ ";color:var(--wood)}
+.card p{margin:0;font-size:15.5px}
+@media(max-width:640px){.cards{grid-template-columns:1fr}.card,.card:nth-child(even){border-right:0;padding-left:0}}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid,.two{grid-template-columns:1fr}}
+figure{margin:0;cursor:zoom-in}
+figure img{width:100%;background:#fff;border-radius:10px;border:1px solid var(--line)}
+figcaption{font:12.5px 'IBM Plex Mono',monospace;color:var(--muted);padding:7px 2px 0}
+.vid{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph{border:1.5px dashed var(--line);border-radius:10px;padding:30px 16px;text-align:center;color:var(--muted);font:13px 'IBM Plex Mono',monospace}
+
+.tscroll{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font:600 12px 'IBM Plex Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;background:color-mix(in srgb,var(--wood) 14%,var(--card))}
+ol.steps{list-style:none;counter-reset:s;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 12px/26px 'IBM Plex Mono',monospace;text-align:center}
+.refs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.refs li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-width:none}
+.refs a{font-weight:600;text-decoration:none}.refs a:hover{text-decoration:underline}
+.refs span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+@media(max-width:640px){.refs{grid-template-columns:1fr}}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;margin:6px 0 10px}
+.lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;padding:16px;z-index:9;cursor:zoom-out}.lb.on{display:grid}.lb img{max-height:94vh;width:auto;max-width:100%;background:#fff}
+footer{max-width:900px;margin:0 auto;padding:26px 20px 40px;color:var(--muted);font:13px 'IBM Plex Mono',monospace;border-top:1px solid var(--line)}
+
+.ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:10px 0 6px}
+.ps-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ps-box.fix{background:color-mix(in srgb,var(--accent) 10%,var(--card));border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.ps-box p{margin:6px 0 0}
+.lbl{font:600 12px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--wood)}
+.fix .lbl{color:var(--accent)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:10px;counter-reset:f}
+.flow .step{position:relative;padding:14px 16px 0 0;border-top:3px solid var(--ink);counter-increment:f}
+.flow .step+ .step{padding-left:16px;border-left:1px dashed var(--line)}
+.flow b::before{content:counter(f,decimal-leading-zero)" ";font:600 12px 'IBM Plex Mono',monospace;color:var(--wood)}
+.flow p{font-size:15px;margin:6px 0 0}
+@media(max-width:780px){.ps{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr;row-gap:20px}.flow .step:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}.flow .step{padding-left:0!important;border-left:0!important}}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;margin-top:18px}
+.feature .big img{max-height:560px;object-fit:contain}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:10px;background:#fff;cursor:pointer;overflow:hidden}
+.thumbs button.on{border-color:var(--accent)}
+.thumbs img{width:100%;height:78px;object-fit:cover;border:0;border-radius:8px}
+@media(max-width:640px){.feature{grid-template-columns:1fr}.thumbs{flex-direction:row;overflow-x:auto}.thumbs button{flex:0 0 80px}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:700px){.split{grid-template-columns:1fr}}
+.vcap{font:12.5px 'IBM Plex Mono',monospace;color:var(--muted);margin:6px 0 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{font:600 14px 'IBM Plex Sans',sans-serif;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--wood)}
+.panel{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:18px 20px}
+.swap{list-style:none;margin:0;padding:0}
+.swap li{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);max-width:none}
+.swap li:last-child{border:0}.swap i{font-style:normal;color:var(--wood);text-align:center}
+.swap span:last-child{font-weight:600}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.pins div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.pins b{display:block;margin-bottom:6px}.pins code{display:block;padding:2px 0}
+.explain{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 16px}
+.explain dt{font:600 13px 'IBM Plex Mono',monospace;color:var(--wood);padding-top:3px}.explain dd{margin:0}
+@media(max-width:520px){.explain{grid-template-columns:1fr}.explain dd{margin-bottom:8px}}
+.tryline{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.tryline span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.tryline span+span::before{content:"→ ";color:var(--wood)}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dl a{display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.dl a:hover{border-color:var(--accent)}
+.dl b{grid-row:1/3;display:grid;place-items:center;height:52px;border-radius:10px;background:var(--ink);color:var(--paper);font:600 12px 'IBM Plex Mono',monospace}
+.dl span{font-weight:600;font-size:15px}.dl small{color:var(--muted);font:12px 'IBM Plex Mono',monospace}
+@media(max-width:700px){.dl{grid-template-columns:1fr 1fr}}@media(max-width:440px){.dl{grid-template-columns:1fr}}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.skills div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.skills .ico{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--wood);color:#fff;font:600 12px 'IBM Plex Mono',monospace;margin-bottom:10px}
+.skills b{display:block;font-size:17px}.skills p{margin:4px 0 0;font-size:15px}
+@media(max-width:640px){.skills{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="bar"><div class="in" id="toc"><b>DeskCharo</b></div></nav>
+
+<div class="intro">
+  <div class="tag">THUKTEN DORJI · FABACADEMY REGISTRATION</div>
+  <h1>DeskCharo</h1>
+  <p>A small box that sits on your desk, tells you when you slouch and keeps track of how much water you drink.</p>
+</div>
+<div class="hero"><div class="frame">
+  <img src="images/hero.png" alt="3D model of the DeskCharo case">
+  <ul class="parts">
+    <li>Brain <span>ESP32</span></li>
+    <li>Posture <span>distance sensor</span></li>
+    <li>Water <span>load cell + HX711</span></li>
+    <li>Screen <span>0.96" OLED</span></li>
+    <li>Light <span>NeoPixel ring</span></li>
+    <li>Alerts <span>vibration + buzzer</span></li>
+  </ul>
+</div></div>
+
+<main>
+<section id="problem" data-t="Problem">
+  <span class="num">01</span>
+  <h2>The problem, and my fix</h2>
+  <div class="ps">
+    <div class="ps-box"><span class="lbl">Problem</span>
+      <p>When I'm working at my desk for a long time, two things happen without me noticing. I slowly lean forward towards the screen, and hours go by without drinking any water. Phone reminders don't really help because I just mute them or they break my focus.</p></div>
+    <div class="ps-box fix"><span class="lbl">My fix</span>
+      <p>DeskCharo, a box that sits on the desk and gives small reminders without a phone, using a light, a small vibration, a beep and a small screen. There's no camera and nothing goes online. It only measures distance and weight, so everything stays on the desk.</p></div>
+  </div>
+  <h3>How it works</h3>
+  <div class="flow">
+    <div class="step"><b>Posture</b><p>A distance sensor on the front measures how far I am. Closer than 35 cm for a few seconds means slouching, so it vibrates and the light turns red-orange until I sit back.</p></div>
+    <div class="step"><b>Water</b><p>My bottle sits on a coaster with a load cell under it. 1 g of water is 1 mL, so when I take a sip and put it back, it knows how much I drank.</p></div>
+    <div class="step"><b>Taring</b><p>I put the empty bottle on and hold the touch pad. That saves the bottle as 0 mL, so it only counts the water.</p></div>
+    <div class="step"><b>Reminders</b><p>If I haven't drunk anything for a while, the light turns amber and it beeps. A quick tap snoozes it.</p></div>
+  </div>
+</section>
+
+<section id="sketches" data-t="Sketches">
+  <span class="num">02</span>
+  <h2>Sketches</h2>
+  <p>I drew the box from every side first. The front is angled so the screen is easy to see, and the coaster for the bottle is on the top. The two buttons and the buzzer are on the front panel under the screen, and there are four feet on the bottom.</p>
+  <div class="feature">
+    <figure class="big"><img id="bigsk" src="images/sketch/iso.png" alt="3D view sketch"><figcaption id="bigcap">3D view</figcaption></figure>
+    <div class="thumbs" id="thumbs">
+      <button class="on" data-src="images/sketch/iso.png" data-cap="3D view"><img src="images/sketch/iso.png" alt="3D view"></button>
+      <button data-src="images/sketch/front.png" data-cap="Front view"><img src="images/sketch/front.png" alt="Front view"></button>
+      <button data-src="images/sketch/top.png" data-cap="Top view"><img src="images/sketch/top.png" alt="Top view"></button>
+      <button data-src="images/sketch/left.png" data-cap="Left view"><img src="images/sketch/left.png" alt="Left view"></button>
+      <button data-src="images/sketch/right.png" data-cap="Right view"><img src="images/sketch/right.png" alt="Right view"></button>
+      <button data-src="images/sketch/bottom.png" data-cap="Bottom view"><img src="images/sketch/bottom.png" alt="Bottom view"></button>
+    </div>
+  </div>
+</section>
+
+<section id="case" data-t="Case design">
+  <span class="num">03</span>
+  <h2>Case design</h2>
+  <div class="split">
+    <div>
+      <p>I made the case in Fusion from my sketch. It has the angled front panel with a slot for the screen, two holes for the buttons, a small hole and a bigger hole for the buzzer. On the top there is a round coaster where the water bottle goes.</p>
+      <div class="mini">
+        <figure><img src="images/model/front.png" alt="Front panel"><figcaption>Front panel</figcaption></figure>
+        <figure><img src="images/model/back-angle.png" alt="Back"><figcaption>Back</figcaption></figure>
+      </div>
+    </div>
+    <figure><img src="images/model/front-angle.png" alt="Case from the front"><figcaption>Finished case</figcaption></figure>
+  </div>
+  <h3>Recordings of me making it</h3>
+  <div class="two">
+    <div><div class="vid"><iframe src="https://drive.google.com/file/d/19v-EpWHDIxtQVlZTW3YNz5fwev3TBGke/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Fusion recording part 1"></iframe></div><p class="vcap">Part 1 · <a href="https://drive.google.com/file/d/19v-EpWHDIxtQVlZTW3YNz5fwev3TBGke/view">open on Drive</a></p></div>
+    <div><div class="vid"><iframe src="https://drive.google.com/file/d/1OtxSbcq0IBUvYvUdJyyEIfhtrUNnPen2/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Fusion recording part 2"></iframe></div><p class="vcap">Part 2 · <a href="https://drive.google.com/file/d/1OtxSbcq0IBUvYvUdJyyEIfhtrUNnPen2/view">open on Drive</a></p></div>
+  </div>
+</section>
+
+<section id="circuit" data-t="Circuit">
+  <span class="num">04</span>
+  <h2>Circuit (Wokwi)</h2>
+  <p>I made the circuit in Wokwi with an ESP32. Some of the parts I want to use in the real one aren't in Wokwi, so I used the closest part that works the same way.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="t-parts">Parts</button>
+    <button role="tab" aria-selected="false" data-tab="t-wiring">Wiring</button>
+    <button role="tab" aria-selected="false" data-tab="t-code">How the code works</button>
+    <button role="tab" aria-selected="false" data-tab="t-try">Try it</button>
+  </div>
+  <div class="panel" id="t-parts">
+    <ul class="swap">
+      <li><span>ESP32</span><i>→</i><span>ESP32 DevKit C</span></li>
+      <li><span>VL53L0X distance sensor</span><i>→</i><span>HC-SR04 ultrasonic sensor</span></li>
+      <li><span>Load cell + HX711</span><i>→</i><span>5 kg load cell + HX711</span></li>
+      <li><span>0.96" OLED</span><i>→</i><span>0.96" OLED (SSD1306)</span></li>
+      <li><span>NeoPixel ring under the coaster</span><i>→</i><span>12 LED NeoPixel ring</span></li>
+      <li><span>Vibration motor</span><i>→</i><span>Red LED (Wokwi has no motor)</span></li>
+      <li><span>Piezo buzzer</span><i>→</i><span>Buzzer</span></li>
+      <li><span>Copper touch pad</span><i>→</i><span>Push button</span></li>
+    </ul>
+    <p class="note">Left: what the real DeskCharo uses. Right: what I used in Wokwi.</p>
+  </div>
+  <div class="panel" id="t-wiring" hidden>
+    <div class="pins">
+      <div><b>OLED</b><code>SDA → 21</code><code>SCL → 22</code><code>VCC → 3.3V</code><code>GND → GND</code></div>
+      <div><b>HC-SR04</b><code>TRIG → 5</code><code>ECHO → 18</code><code>VCC → 5V</code><code>GND → GND</code></div>
+      <div><b>HX711</b><code>DT → 16</code><code>SCK → 4</code><code>VCC → 3.3V</code><code>GND → GND</code></div>
+      <div><b>LED ring</b><code>DIN → 15</code><code>VCC → 5V</code><code>GND → GND</code></div>
+      <div><b>Buzzer</b><code>+ → 25</code><code>- → GND</code></div>
+      <div><b>Vibration LED</b><code>26 → 220 Ω → LED</code><code>LED → GND</code></div>
+      <div><b>Touch pad</b><code>one side → 27</code><code>other side → GND</code></div>
+    </div>
+  </div>
+  <div class="panel" id="t-code" hidden>
+    <dl class="explain">
+      <dt>Posture</dt><dd>Every 0.1 s it measures the distance. If it stays under 35 cm for 3 seconds, the screen says SIT UP!, the vibration LED pulses and the ring blinks red-orange. When I lean back it goes calm again.</dd>
+      <dt>Taring</dt><dd>Holding the touch pad for 1 second saves the empty bottle's weight as 0 mL.</dd>
+      <dt>Sips</dt><dd>It waits until the weight stops moving for 1.5 s, so lifting and putting the bottle down doesn't mess it up. If the new weight is lower, the difference is how much I drank. If it's higher, I refilled it, so it doesn't count.</dd>
+      <dt>Reminder</dt><dd>If I haven't had a sip for a while, the ring turns amber and the buzzer beeps every 5 seconds. A quick tap snoozes it. For the demo it's 45 s and the snooze is 20 s. On the real one it would be 30 min and 10 min.</dd>
+      <dt>Ring</dt><dd>When everything is fine, the ring fills up with green as I get closer to 2000 mL for the day.</dd>
+      <dt>Screen</dt><dd>Shows the distance, posture, water in the bottle, how much I've drunk and when the next reminder is.</dd>
+    </dl>
+  </div>
+  <div class="panel" id="t-try" hidden>
+    <p>Press play, then:</p>
+    <p class="tryline"><span>Load cell to 0.3 kg</span><span>Hold yellow button 1 s</span><span>Load cell to 0.8 kg (500 mL)</span><span>Down to 0.65 kg = sip of 150 mL</span><span>Distance under 35 cm = SIT UP!</span><span>Wait 45 s = drink reminder, tap to snooze</span></p>
+  </div>
+  <div class="two" id="sim-shots" style="margin-top:22px">
+    <div class="ph">Circuit screenshot</div>
+    <div class="ph">Demo video</div>
+  </div>
+</section>
+
+<section id="downloads" data-t="Downloads">
+  <span class="num">05</span>
+  <h2>Downloads</h2>
+  <div class="dl">
+    <a href="files/deskcharo-case.stl"><b>STL</b><span>Case 3D model</span><small>48 KB</small></a>
+    <a href="files/deskcharo-case.f3d"><b>F3D</b><span>Fusion file</span><small>238 KB</small></a>
+    <a href="files/deskcharo-wokwi.zip"><b>ZIP</b><span>Whole Wokwi project</span><small>4 KB</small></a>
+    <a href="files/sketch.ino"><b>INO</b><span>ESP32 code</span><small>8 KB</small></a>
+    <a href="files/diagram.json"><b>JSON</b><span>Wokwi wiring</span><small>2 KB</small></a>
+    <a href="files/libraries.txt"><b>TXT</b><span>Wokwi libraries</span><small>62 bytes</small></a>
+  </div>
+</section>
+
+<section id="sources" data-t="Sources">
+  <span class="num">06</span>
+  <h2>Sources I used</h2>
+  <h3>3D model (Fusion)</h3>
+  <ul class="refs">
+    <li><a href="https://www.hubs.com/blog/cad-modeling-1-enclosures">Hubs: CAD modeling for enclosures</a><span>Making a hollow case for electronics with Shell</span></li>
+    <li><a href="https://www.digikey.com/en/maker/tutorials/2022/how-to-design-custom-enclosures-for-electronics-projects-in-fusion360">DigiKey Maker.io: Custom enclosures in Fusion 360</a><span>Cutting holes for the screen, buttons and buzzer</span></li>
+    <li><a href="https://www.autodesk.com/products/fusion-360/blog/mastering-fusion-parameters-a-guide-for-simplified-design-control/">Autodesk blog: Mastering Fusion parameters</a><span>Using parameters for sizes</span></li>
+  </ul>
+  <h3>Simulation (Wokwi and ESP32)</h3>
+  <ul class="refs">
+    <li><a href="https://docs.wokwi.com/parts/wokwi-hx711">Wokwi: HX711 load cell</a><span>Load cell types and readings in Wokwi</span></li>
+    <li><a href="https://docs.wokwi.com/parts/wokwi-hc-sr04">Wokwi: HC-SR04 distance sensor</a><span>Pins and how to change the distance</span></li>
+    <li><a href="https://docs.wokwi.com/parts/wokwi-led-ring">Wokwi: NeoPixel LED ring</a><span>Ring pins and number of LEDs</span></li>
+    <li><a href="https://docs.wokwi.com/parts/board-ssd1306">Wokwi: SSD1306 OLED</a><span>OLED pins and I2C address</span></li>
+    <li><a href="https://randomnerdtutorials.com/esp32-load-cell-hx711/">Random Nerd Tutorials: ESP32 with load cell and HX711</a><span>Wiring and reading a load cell</span></li>
+    <li><a href="https://randomnerdtutorials.com/esp32-hc-sr04-ultrasonic-arduino/">Random Nerd Tutorials: ESP32 with HC-SR04</a><span>Measuring distance with an ultrasonic sensor</span></li>
+    <li><a href="https://randomnerdtutorials.com/esp32-ssd1306-oled-display-arduino-ide/">Random Nerd Tutorials: ESP32 OLED display</a><span>Writing text on the OLED</span></li>
+    <li><a href="https://github.com/bogde/HX711">HX711 library</a><span>Library used to read the load cell</span></li>
+    <li><a href="https://github.com/adafruit/Adafruit_NeoPixel">Adafruit NeoPixel library</a><span>Library used for the LED ring</span></li>
+    <li><a href="https://github.com/adafruit/Adafruit_SSD1306">Adafruit SSD1306 library</a><span>Library used for the OLED</span></li>
+  </ul>
+</section>
+
+<section id="fablab" data-t="Fab Lab">
+  <span class="num">07</span>
+  <h2>What I've done at the Fab Lab</h2>
+  <p>At the Fab Lab, I did 3D printing, laser cutting, and circuit simulations in Fusion 360.</p>
+  <div class="skills">
+    <div><span class="ico">3D</span><b>3D printing</b><p>I prepared models and adjusted print settings.</p></div>
+    <div><span class="ico">LC</span><b>Laser cutting</b><p>I made 2D parts.</p></div>
+    <div><span class="ico">SIM</span><b>Circuit simulation</b><p>In Fusion 360, I simulated circuits before building them.</p></div>
+  </div>
+</section>
+</main>
+<footer>Thukten Dorji · 2026</footer>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+{
+const secs=[...document.querySelectorAll('main>section')];
+const toc=document.getElementById('toc');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+toc.insertAdjacentHTML('beforeend',secs.map(s=>`<a href="#${s.id}" data-id="${s.id}">${esc(s.dataset.t)}</a>`).join(''));
+const links=[...toc.querySelectorAll('a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>spy.observe(s));
+const lb=document.getElementById('lb');
+document.querySelectorAll('figure img').forEach(i=>i.parentElement.addEventListener('click',()=>{lb.querySelector('img').src=i.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+const tabs=[...document.querySelectorAll('.tabs [role=tab]')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.dataset.tab).hidden=!on})}));
+const th=[...document.querySelectorAll('#thumbs button')];
+th.forEach(b=>b.addEventListener('click',()=>{th.forEach(x=>x.classList.toggle('on',x===b));document.getElementById('bigsk').src=b.dataset.src;document.getElementById('bigcap').textContent=b.dataset.cap}));
+}
+</script>
+</body>
+</html>
